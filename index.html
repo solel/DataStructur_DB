@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUD SQL 실습실</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Database Class Lab</p>
+          <h1>CRUD SQL 실습실</h1>
+        </div>
+        <div class="status-pill" id="statusPill">도서 관리 테이블 연결됨</div>
+      </header>
+
+      <section class="workspace">
+        <section class="site-pane" aria-label="일반 웹사이트 화면">
+          <nav class="tabs" aria-label="관리 화면 선택">
+            <button class="tab is-active" data-domain="books">도서관리</button>
+            <button class="tab" data-domain="students">학생명단</button>
+            <button class="tab" data-domain="store">매점상품</button>
+          </nav>
+
+          <div class="site-header">
+            <div>
+              <p class="section-label" id="domainLabel">Library Admin</p>
+              <h2 id="domainTitle">도서관리 페이지</h2>
+            </div>
+            <button class="ghost-button" id="selectAllButton" type="button">전체 조회</button>
+          </div>
+
+          <form class="editor-form" id="recordForm">
+            <input type="hidden" id="recordId" />
+            <div class="field-grid" id="formFields"></div>
+            <div class="form-actions">
+              <button class="primary-button" id="saveButton" type="submit">추가하기</button>
+              <button class="secondary-button" id="cancelButton" type="button">입력 비우기</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead id="tableHead"></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="sql-pane" aria-label="SQL 입력 화면">
+          <div class="sql-header">
+            <div>
+              <p class="section-label">SQL Console</p>
+              <h2>SQL 입력창</h2>
+            </div>
+            <button class="ghost-button" id="resetButton" type="button">초기화</button>
+          </div>
+
+          <textarea
+            id="sqlInput"
+            spellcheck="false"
+            aria-label="SQL 입력"
+          >SELECT * FROM Books;</textarea>
+
+          <div class="sql-actions">
+            <button class="primary-button" id="runSqlButton" type="button">SQL 실행</button>
+            <button class="secondary-button" id="sampleButton" type="button">예시 넣기</button>
+          </div>
+
+          <div class="message-box" id="messageBox">
+            왼쪽 화면을 조작하면 SQL이 자동으로 생기고, SQL을 실행하면 왼쪽 화면이 바뀝니다.
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
